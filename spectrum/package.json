@@ -1,1 +1,0 @@
-{"name":"spectrum","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"start":"node server/index.js"},"dependencies":{"express":"^4.21.2"}}
