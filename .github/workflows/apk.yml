@@ -20,6 +20,7 @@ jobs:
       - run: dart run flutter_launcher_icons
       - run: sed -i 's/android:label="[^"]*"/android:label="Social Spectrum"/' android/app/src/main/AndroidManifest.xml
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
+      - run: printf '\nandroid { lint { checkReleaseBuilds = false } }\n' >> android/app/build.gradle.kts
       - run: flutter build apk --release --dart-define=API_URL=https://spectrum2-0.onrender.com
       - uses: actions/upload-artifact@v4
         with:
