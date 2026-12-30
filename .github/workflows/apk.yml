@@ -17,7 +17,7 @@ jobs:
           channel: stable
       - run: flutter create . --platforms=android
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
-      - run: flutter build apk --release --dart-define=API_URL=${{ vars.API_URL || 'http://10.0.2.2:3000' }}
+      - run: flutter build apk --release --dart-define=API_URL=${{ vars.API_URL || 'https://spectrum2-0.onrender.com/' }}
       - uses: actions/upload-artifact@v4
         with:
           name: spectrum-apk
